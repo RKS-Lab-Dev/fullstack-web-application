@@ -1,5 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Route } from "./+types/home";
+import {
+  getDashboardData,
+  type DashboardData,
+  type DashboardEvent,
+} from "../services/api";
 
 const navigation = [
   { label: "Vue d'ensemble", icon: "◫" },
@@ -9,19 +14,19 @@ const navigation = [
   { label: "Rapports", icon: "▤" },
 ];
 
-const metrics = [
-  { label: "Événements analysés", value: "12 845", change: "+12,8 %", tone: "blue", icon: "◉" },
-  { label: "Alertes détectées", value: "24", change: "6 prioritaires", tone: "orange", icon: "⚠" },
-  { label: "Vulnérabilités", value: "08", change: "3 critiques", tone: "red", icon: "◇" },
-  { label: "Audits réalisés", value: "16", change: "Ce mois-ci", tone: "green", icon: "✓" },
-];
+const metricPresentation = {
+  1: { tone: "orange", icon: "⚠" },
+  2: { tone: "red", icon: "◇" },
+  3: { tone: "green", icon: "✓" },
+  4: { tone: "blue", icon: "◉" },
+} as const;
 
-const events = [
-  { name: "Tentatives de connexion suspectes", source: "Serveur d'authentification", time: "Il y a 2 min", severity: "Élevée", status: "À examiner" },
-  { name: "Scan de ports détecté", source: "Réseau interne", time: "Il y a 18 min", severity: "Moyenne", status: "En analyse" },
-  { name: "Échec de connexion répété", source: "Application Web", time: "Il y a 35 min", severity: "Élevée", status: "À examiner" },
-  { name: "Mise à jour des signatures", source: "Moteur de détection", time: "Il y a 1 h", severity: "Faible", status: "Résolu" },
-];
+const severityByType: Record<DashboardEvent["type"], string> = {
+  warning: "Élevée",
+  info: "Faible",
+  critical: "Critique",
+  success: "Faible",
+};
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -32,6 +37,67 @@ export function meta({}: Route.MetaArgs) {
 
 export default function Home() {
   const [activePage, setActivePage] = useState("Vue d'ensemble");
+
+  const [dashboardData, setDashboardData] =
+    useState<DashboardData | null>(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadDashboard() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const response = await getDashboardData();
+
+        if (!cancelled) {
+          setDashboardData(response.data);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Impossible de contacter le serveur."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    }
+
+    loadDashboard();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [refreshKey]);
+
+  const metrics = (dashboardData?.metrics ?? []).map((metric) => ({
+    ...metric,
+    value: String(metric.value),
+    ...(metricPresentation[metric.id as keyof typeof metricPresentation] ?? {
+      tone: "blue",
+      icon: "◉",
+    }),
+  }));
+
+  const events = (dashboardData?.recentEvents ?? []).map((event) => ({
+    name: event.title,
+    source: event.source,
+    time: new Date(event.time).toLocaleTimeString("fr-FR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+    severity: severityByType[event.type],
+  }));
 
   return (
     <main className="dashboard-shell">
@@ -95,6 +161,24 @@ export default function Home() {
             <p><strong>Mode démonstration :</strong> les indicateurs et événements affichés sont des exemples fictifs. Aucune surveillance réelle n'est actuellement connectée.</p>
           </div>
 
+          {loading && (
+          <p role="status">
+             Chargement des données depuis CyberLab API...
+          </p>
+       )}
+
+        {error && (
+           <div role="alert">
+             <p>Erreur de connexion : {error}</p>
+                <button
+                    type="button"
+                    onClick={() => setRefreshKey((key) => key + 1)}
+                >
+                Réessayer
+                </button>
+          </div>
+            )}
+
           <div className="section-heading">
             <div><h2>Vue globale</h2><p>Indicateurs clés de votre environnement</p></div>
             <span className="period-label">30 derniers jours⌄</span>
@@ -120,8 +204,8 @@ export default function Home() {
                 <button className="text-button" type="button" onClick={() => setActivePage("SOC Monitoring")}>Voir le SOC →</button>
               </div>
               <div className="event-list">
-                {events.map((event) => (
-                  <div className="event-row" key={event.name}>
+              {events.map((event, index) => (
+                <div className="event-row" key={`${event.name}-${index}`}>
                     <span className={`event-indicator ${event.severity.toLowerCase()}`} />
                     <div className="event-main"><strong>{event.name}</strong><small>{event.source}</small></div>
                     <span className={`severity ${event.severity.toLowerCase()}`}>{event.severity}</span>
