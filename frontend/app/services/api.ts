@@ -160,3 +160,92 @@ export async function updateVulnerabilityStatus(
 
   return result.data;
 }
+
+
+export type PentestStatus =
+  | "pending"
+  | "running"
+  | "completed"
+  | "failed";
+
+export interface PentestScan {
+  id: string;
+  target: string;
+  scan_type: string;
+  status: PentestStatus;
+  started_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+}
+
+interface PentestScansResponse {
+  status: string;
+  count: number;
+  data: PentestScan[];
+}
+
+export interface CreatePentestScanInput {
+  target: string;
+  scan_type: string;
+}
+
+export async function getPentestScans(): Promise<PentestScansResponse> {
+  const response = await fetch(`${API_BASE_URL}/pentest`);
+
+  if (!response.ok) {
+    throw new Error(`Erreur API Pentest : HTTP ${response.status}`);
+  }
+
+  return response.json() as Promise<PentestScansResponse>;
+}
+
+export async function createPentestScan(
+  scan: CreatePentestScanInput
+): Promise<PentestScan> {
+  const response = await fetch(`${API_BASE_URL}/pentest`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(scan)
+  });
+
+  if (!response.ok) {
+    throw new Error(`Erreur création test : HTTP ${response.status}`);
+  }
+
+  const result = await response.json() as {
+    status: string;
+    data: PentestScan;
+  };
+
+  return result.data;
+}
+
+export async function updatePentestScanStatus(
+  id: string,
+  status: PentestStatus
+): Promise<PentestScan> {
+  const response = await fetch(
+    `${API_BASE_URL}/pentest/${encodeURIComponent(id)}/status`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ status })
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(`Erreur modification statut Pentest : HTTP ${response.status}`);
+  }
+
+  const result = await response.json() as {
+    status: string;
+    data: PentestScan;
+  };
+
+  return result.data;
+}
+
