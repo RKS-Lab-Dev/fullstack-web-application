@@ -35,3 +35,29 @@ export async function getDashboardData(): Promise<DashboardResponse> {
 
   return response.json() as Promise<DashboardResponse>;
 }
+
+export interface SecurityEvent {
+  id: number;
+  event_type: string;
+  title: string;
+  description: string | null;
+  source: string | null;
+  severity: "low" | "medium" | "high" | "critical";
+  created_at: string;
+}
+
+interface SecurityEventsResponse {
+  status: string;
+  count: number;
+  data: SecurityEvent[];
+}
+
+export async function getSecurityEvents(): Promise<SecurityEventsResponse> {
+  const response = await fetch(`${API_BASE_URL}/security-events`);
+
+  if (!response.ok) {
+    throw new Error(`Erreur API SOC : HTTP ${response.status}`);
+  }
+
+  return response.json() as Promise<SecurityEventsResponse>;
+}

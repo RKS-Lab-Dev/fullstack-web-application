@@ -155,3 +155,269 @@ h1 { margin: 9px 0 6px; color: #f1f5fb; font-size: clamp(24px, 3vw, 30px); lette
   .severity { font-size: 7px; }
   .dashboard-footer { flex-direction: column; }
 }
+
+/* ========================================
+   CYBERLAB - SOC MONITORING
+======================================== */
+
+.soc-page {
+  max-width: 1440px;
+}
+
+.soc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.soc-header h1 {
+  margin-bottom: 7px;
+}
+
+.soc-header p {
+  margin: 0;
+  color: #8292a8;
+  font-size: 12px;
+}
+
+.soc-refresh {
+  padding: 10px 15px;
+  border: 1px solid #28534f;
+  border-radius: 7px;
+  color: #65ddc8;
+  background: #122a35;
+  cursor: pointer;
+}
+
+.soc-refresh:hover {
+  background: #193b43;
+}
+
+.soc-refresh:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.soc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.soc-stat {
+  padding: 17px;
+  border: 1px solid #223149;
+  border-radius: 10px;
+  background: #101b2d;
+}
+
+.soc-stat-label {
+  color: #91a1b5;
+  font-size: 11px;
+}
+
+.soc-stat-value {
+  margin-top: 12px;
+  color: #f1f5fb;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.soc-stat-value.red { color: #fa858c; }
+.soc-stat-value.orange { color: #f5b56d; }
+.soc-stat-value.green { color: #58d9b2; }
+.soc-stat-value.blue { color: #72baff; }
+
+.soc-panel {
+  padding: 20px;
+  border: 1px solid #223149;
+  border-radius: 10px;
+  background: #101b2d;
+}
+
+.soc-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.soc-panel-heading h2 {
+  margin: 0;
+  color: #e7edf7;
+  font-size: 14px;
+}
+
+.soc-panel-heading p {
+  margin: 5px 0 0;
+  color: #8292a8;
+  font-size: 10px;
+}
+
+.soc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.soc-search,
+.soc-select {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #293a52;
+  border-radius: 7px;
+  outline: none;
+  color: #e7edf7;
+  background: #0c1627;
+  font: inherit;
+  font-size: 11px;
+}
+
+.soc-search {
+  flex: 1;
+  min-width: 190px;
+}
+
+.soc-select {
+  min-width: 145px;
+}
+
+.soc-search:focus,
+.soc-select:focus {
+  border-color: #50d6c1;
+}
+
+.soc-search::placeholder {
+  color: #718198;
+}
+
+.soc-table-wrap {
+  overflow-x: auto;
+}
+
+.soc-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.soc-table th {
+  padding: 12px 10px;
+  border-bottom: 1px solid #29394e;
+  color: #75869e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+}
+
+.soc-table td {
+  padding: 15px 10px;
+  border-bottom: 1px solid #202e43;
+  color: #b8c5d6;
+  font-size: 11px;
+}
+
+.soc-table tbody tr:hover {
+  background: #142238;
+}
+
+.soc-event-title {
+  color: #e7edf7;
+  font-weight: 650;
+}
+
+.soc-event-description {
+  max-width: 330px;
+  margin-top: 5px;
+  overflow: hidden;
+  color: #8292a8;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+.soc-badge {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.soc-badge.severity-low {
+  color: #75d8b3;
+  background: #1c3934;
+}
+
+.soc-badge.severity-medium {
+  color: #f3c27f;
+  background: #3c3022;
+}
+
+.soc-badge.severity-high {
+  color: #ff9a9f;
+  background: #40252e;
+}
+
+.soc-badge.severity-critical {
+  color: #ffc0c4;
+  background: #59212b;
+}
+
+.soc-empty,
+.soc-message {
+  padding: 35px 15px;
+  color: #91a1b5;
+  text-align: center;
+  font-size: 12px;
+}
+
+.soc-error {
+  color: #ff9a9f;
+}
+
+.soc-table time {
+  color: #8292a8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.soc-count {
+  color: #62ddc8;
+  font-size: 10px;
+}
+
+@media (max-width: 850px) {
+  .soc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .soc-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .soc-panel {
+    padding: 13px;
+  }
+
+  .soc-stats {
+    gap: 9px;
+  }
+
+  .soc-stat {
+    padding: 12px;
+  }
+
+  .soc-stat-value {
+    font-size: 22px;
+  }
+}
