@@ -5,7 +5,7 @@ import helmet from "helmet";
 import healthRoutes from "./Routes/health.routes.js";
 import dashboardRoutes from "./Routes/dashboard.routes.js";
 import securityEventsRoutes from "./Routes/security-events.routes.js";
-
+import vulnerabilitiesRoutes from "./Routes/vulnerabilities.routes.js";
 
 const app = express();
 
@@ -30,6 +30,7 @@ app.get("/", (_req, res) => {
 app.use("/api/health", healthRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/security-events", securityEventsRoutes);
+app.use("/api/vulnerabilities", vulnerabilitiesRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({

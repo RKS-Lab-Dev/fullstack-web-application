@@ -421,3 +421,386 @@ h1 { margin: 9px 0 6px; color: #f1f5fb; font-size: clamp(24px, 3vw, 30px); lette
     font-size: 22px;
   }
 }
+
+
+/* =========================================
+   VULNERABILITY MANAGEMENT
+========================================= */
+
+.vuln-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.vuln-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.vuln-eyebrow {
+  color: #22d3c5;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.vuln-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.vuln-header p,
+.vuln-section-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.vuln-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vuln-button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.vuln-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vuln-button-primary {
+  background: #0d9488;
+  color: #ffffff;
+}
+
+.vuln-button-primary:hover:not(:disabled) {
+  background: #14b8a6;
+}
+
+.vuln-button-secondary {
+  background: #17212d;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.vuln-button-secondary:hover:not(:disabled) {
+  background: #253244;
+}
+
+.vuln-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.vuln-stat-card,
+.vuln-panel {
+  background: #111c29;
+  border: 1px solid #263648;
+  border-radius: 12px;
+}
+
+.vuln-stat-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vuln-stat-card span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.vuln-stat-card strong {
+  color: #f8fafc;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.vuln-stat-card small {
+  color: #64748b;
+  font-size: 11px;
+}
+
+.vuln-stat-critical strong {
+  color: #f87171;
+}
+
+.vuln-stat-high strong {
+  color: #fb923c;
+}
+
+.vuln-panel {
+  padding: 22px;
+  min-width: 0;
+}
+
+.vuln-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.vuln-section-heading h2 {
+  color: #f1f5f9;
+  font-size: 16px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.vuln-section-heading p {
+  margin-bottom: 0;
+}
+
+.vuln-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 190px 190px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vuln-filters input,
+.vuln-filters select,
+.vuln-form input,
+.vuln-form select,
+.vuln-form textarea,
+.vuln-status-select {
+  background: #0b1420;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 10px 12px;
+  outline: none;
+  min-width: 0;
+}
+
+.vuln-filters input:focus,
+.vuln-filters select:focus,
+.vuln-form input:focus,
+.vuln-form select:focus,
+.vuln-form textarea:focus {
+  border-color: #14b8a6;
+}
+
+.vuln-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vuln-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.vuln-table th {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 13px 12px;
+  border-bottom: 1px solid #263648;
+  white-space: nowrap;
+}
+
+.vuln-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #263648;
+  color: #cbd5e1;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.vuln-table tbody tr:hover {
+  background: #172536;
+}
+
+.vuln-table td strong {
+  display: block;
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+.vuln-cve,
+.vuln-description {
+  display: block;
+  margin-top: 6px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.vuln-cve {
+  color: #2dd4bf;
+}
+
+.vuln-severity {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.severity-critical {
+  color: #fca5a5;
+  background: #7f1d1d40;
+}
+
+.severity-high {
+  color: #fdba74;
+  background: #9a341240;
+}
+
+.severity-medium {
+  color: #fcd34d;
+  background: #854d0e40;
+}
+
+.severity-low {
+  color: #86efac;
+  background: #16653440;
+}
+
+.vuln-status-select {
+  padding: 7px 8px;
+  cursor: pointer;
+  max-width: 130px;
+}
+
+.vuln-remediation {
+  margin-top: 8px;
+  color: #2dd4bf;
+  font-size: 11px;
+}
+
+.vuln-remediation summary {
+  cursor: pointer;
+}
+
+.vuln-remediation p {
+  color: #94a3b8;
+  line-height: 1.5;
+  max-width: 350px;
+}
+
+.vuln-empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.vuln-alert {
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.vuln-alert-error {
+  color: #fca5a5;
+  background: #7f1d1d30;
+  border: 1px solid #991b1b;
+}
+
+.vuln-alert-success {
+  color: #6ee7b7;
+  background: #065f4630;
+  border: 1px solid #047857;
+}
+
+.vuln-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.vuln-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.vuln-form input,
+.vuln-form select,
+.vuln-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vuln-form textarea {
+  resize: vertical;
+}
+
+.vuln-field-full {
+  grid-column: 1 / -1;
+}
+
+.vuln-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .vuln-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vuln-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vuln-filters input {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .vuln-header h1 {
+    font-size: 22px;
+  }
+
+  .vuln-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .vuln-filters,
+  .vuln-form {
+    grid-template-columns: 1fr;
+  }
+
+  .vuln-field-full,
+  .vuln-filters input {
+    grid-column: auto;
+  }
+
+  .vuln-panel {
+    padding: 15px;
+  }
+}
