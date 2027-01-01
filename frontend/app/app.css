@@ -1460,3 +1460,187 @@ h1 { margin: 9px 0 6px; color: #f1f5fb; font-size: clamp(24px, 3vw, 30px); lette
     grid-column: auto;
   }
 }
+
+
+/* =========================================
+   REPORTS - CREATE FORM
+========================================= */
+
+.reports-create-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reports-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.reports-create-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reports-create-form input,
+.reports-create-form select,
+.reports-create-form textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  outline: none;
+  color: #e2e8f0;
+  background: #0b1420;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.reports-create-form input,
+.reports-create-form select {
+  min-height: 43px;
+}
+
+.reports-create-form textarea {
+  min-height: 90px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.reports-create-form input::placeholder,
+.reports-create-form textarea::placeholder {
+  color: #64748b;
+}
+
+.reports-create-form input:focus,
+.reports-create-form select:focus,
+.reports-create-form textarea:focus {
+  border-color: #50d6c1;
+  box-shadow: 0 0 0 3px #50d6c11a;
+}
+
+.reports-create-form input[type="date"] {
+  color-scheme: dark;
+}
+
+.reports-create-form button[type="submit"] {
+  align-self: flex-end;
+  min-width: 180px;
+  min-height: 42px;
+  padding: 11px 20px;
+  border: 1px solid #168f80;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #0d9488;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.reports-create-form button[type="submit"]:hover:not(:disabled) {
+  background: #0f766e;
+  transform: translateY(-1px);
+}
+
+.reports-create-form button[type="submit"]:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.reports-form-error,
+.reports-form-success {
+  margin: 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.reports-form-error {
+  border: 1px solid #991b1b;
+  color: #fecaca;
+  background: #451a1a;
+}
+
+.reports-form-success {
+  border: 1px solid #115e59;
+  color: #99f6e4;
+  background: #123b37;
+}
+
+@media (max-width: 650px) {
+  .reports-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .reports-create-form {
+    gap: 16px;
+  }
+
+  .reports-create-form button[type="submit"] {
+    width: 100%;
+  }
+
+/* =========================================
+   REPORTS - STATUS EDITOR
+========================================= */
+
+.reports-status-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 18px;
+  border: 1px solid #26384b;
+  border-radius: 10px;
+  background: #101c2a;
+}
+
+.reports-status-editor label {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.reports-status-editor select {
+  width: 100%;
+  max-width: 280px;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  outline: none;
+  color: #e2e8f0;
+  background: #0b1420;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.reports-status-editor select:focus {
+  border-color: #50d6c1;
+  box-shadow: 0 0 0 3px #50d6c11a;
+}
+
+.reports-status-editor select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reports-status-editor p {
+  margin: 0;
+  font-size: 12px;
+}
+}

@@ -7,6 +7,7 @@ import dashboardRoutes from "./Routes/dashboard.routes.js";
 import securityEventsRoutes from "./Routes/security-events.routes.js";
 import vulnerabilitiesRoutes from "./Routes/vulnerabilities.routes.js";
 import pentestRoutes from "./Routes/pentest.routes.js";
+import reportsRoutes from "./Routes/reports.routes.js";
 
 const app = express();
 
@@ -33,6 +34,7 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/security-events", securityEventsRoutes);
 app.use("/api/vulnerabilities", vulnerabilitiesRoutes);
 app.use("/api/pentest", pentestRoutes);
+app.use("/api/reports", reportsRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({
